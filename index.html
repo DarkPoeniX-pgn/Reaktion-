@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reaktionstest</title>
+<style>
+  body {
+    font-family: 'Segoe UI', sans-serif;
+    background: linear-gradient(135deg, #a8edea 0%, #fed6e3 100%);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    color: #333;
+    margin: 0;
+    text-align: center;
+  }
+  h1 { font-size: 2.5rem; margin-bottom: 20px; }
+  #area {
+    width: 300px;
+    height: 300px;
+    background: #ddd;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    cursor: pointer;
+    transition: background 0.2s;
+    margin: 20px;
+  }
+  #area.ready { background: #ff6b6b; color: white; }
+  #area.go { background: #51cf66; color: white; }
+  #result { font-size: 1.4rem; margin: 15px; min-height: 40px; }
+  a { color: #333; margin-top: 30px; text-decoration: none; opacity: 0.7; }
+</style>
+</head>
+<body>
+  <h1>⚡ Reaktionstest</h1>
+  <p>Klicke, wenn das Feld grün wird!</p>
+  <div id="area" onclick="clicked()">Klicke zum Starten</div>
+  <div id="result"></div>
+  <a href="index.html">← Zurück zur Übersicht</a>
+
+<script>
+let startTime;
+let timeout;
+let state = 'waiting';
+
+function clicked() {
+  const area = document.getElementById('area');
+  const result = document.getElementById('result');
+
+  if (state === 'waiting') {
+    area.textContent = 'Warte...';
+    area.className = 'ready';
+    state = 'ready';
+    const delay = 1000 + Math.random() * 3000;
+    timeout = setTimeout(() => {
+      area.textContent = 'JETZT!';
+      area.className = 'go';
+      startTime = Date.now();
+      state = 'go';
+    }, delay);
+  } else if (state === 'ready') {
+    clearTimeout(timeout);
+    result.textContent = 'Zu früh! Warte auf Grün.';
+    reset();
+  } else if (state === 'go') {
+    const time = Date.now() - startTime;
+    result.textContent = `Deine Zeit: ${time} ms 🎯`;
+    reset();
+  }
+}
+
+function reset() {
+  const area = document.getElementById('area');
+  area.textContent = 'Klicke zum Starten';
+  area.className = '';
+  state = 'waiting';
+}
+</script>
+</body>
+</html>
